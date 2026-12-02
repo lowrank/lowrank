@@ -7,6 +7,7 @@ import urllib.request
 from urllib.parse import quote
 
 root = pathlib.Path(__file__).parent.resolve()
+ARXIV_RSS_URL = 'https://rss.arxiv.org/rss/math.NA'
 
 
 def fetch_rss_feed(url, num_entries=5):
@@ -151,7 +152,7 @@ if __name__ == '__main__':
         print('Error fetching Quanta feed: {}'.format(e), file=sys.stderr)
 
     try:
-        entries = fetch_rss_feed('http://export.arxiv.org/rss/math.NA', 0)
+        entries = fetch_rss_feed(ARXIV_RSS_URL, 0)
         print('Recent Posts on Arxiv Math.NA\n')
         entries_md = '\n'.join(
             (

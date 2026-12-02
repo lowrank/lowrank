@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from build_profile import _entry_version, status_badge
+from build_profile import ARXIV_RSS_URL, _entry_version, fetch_rss_feed, status_badge
 
 
 class EntryVersionTests(unittest.TestCase):
@@ -56,6 +57,20 @@ class EntryVersionTests(unittest.TestCase):
         }
 
         self.assertEqual(_entry_version(entry), '2')
+
+
+class ArxivFeedTests(unittest.TestCase):
+    @patch('build_profile.feedparser.parse')
+    def test_fetches_the_current_arxiv_rss_endpoint(self, parse):
+        parse.return_value.entries = [{
+            'title': 'A paper',
+            'link': 'https://arxiv.org/abs/2611.00793',
+        }]
+
+        entries = fetch_rss_feed(ARXIV_RSS_URL, 0)
+
+        parse.assert_called_once_with('https://rss.arxiv.org/rss/math.NA')
+        self.assertEqual(len(entries), 1)
 
 
 if __name__ == '__main__':
